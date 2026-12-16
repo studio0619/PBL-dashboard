@@ -49,7 +49,7 @@ button{font-family:inherit;}
 .hero-sub{font-size:clamp(1.05rem,2vw,1.3rem);color:var(--navy-soft);max-width:760px;margin:0 0 18px;font-weight:500;}
 .hero-sub .big{font-family:var(--num);font-weight:800;color:var(--navy);font-size:1.15em;font-variant-numeric:tabular-nums;}
 .hero-sub .hl{display:inline-block;background:var(--navy);color:var(--yellow);padding:0 12px;border-radius:12px;box-shadow:3px 3px 0 var(--orange);margin:0 4px;}
-.hero-meta{font-size:.9rem;color:var(--navy-soft);margin:0 0 34px;}
+.hero-meta{font-size:.9rem;color:var(--navy-soft);margin:0;}
 .hero-meta span+span::before{content:'｜';color:var(--line);margin:0 4px;}
 .hero-cta{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:.95rem;color:var(--navy);background:var(--yellow);border:2.5px solid var(--navy);border-radius:999px;padding:9px 20px;box-shadow:3px 3px 0 var(--navy);cursor:pointer;transition:transform .15s ease,box-shadow .15s ease;}
 .hero-cta:hover{transform:translate(-1px,-2px);box-shadow:4px 5px 0 var(--navy);}
@@ -67,8 +67,8 @@ button{font-family:inherit;}
 
 /* ---------- TAB BAR ---------- */
 .tabbar{position:sticky;top:0;z-index:49;background:rgba(255,248,237,.97);backdrop-filter:blur(6px);border-bottom:3px solid var(--navy);padding:12px 20px;}
-.tabbar-inner{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;max-width:1040px;margin:0 auto;}
-.tab-btn{flex-shrink:0;display:flex;align-items:center;gap:8px;border:2.5px solid var(--navy);background:var(--white);border-radius:999px;padding:7px 16px 7px 8px;cursor:pointer;font-size:.92rem;font-weight:700;color:var(--navy);transition:transform .15s ease,background .15s ease,color .15s ease,box-shadow .15s ease;}
+.tabbar-inner{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:1240px;margin:0 auto;}
+.tab-btn{flex-shrink:0;display:flex;align-items:center;gap:7px;border:2.5px solid var(--navy);background:var(--white);border-radius:999px;padding:7px 14px 7px 7px;cursor:pointer;font-size:.92rem;font-weight:700;color:var(--navy);transition:transform .15s ease,background .15s ease,color .15s ease,box-shadow .15s ease;}
 .tab-btn .num{width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:.8rem;flex-shrink:0;}
 .tab-btn:hover{transform:translateY(-2px);box-shadow:0 3px 0 var(--navy);}
 .tab-btn[aria-selected="true"]{background:var(--g);border-color:var(--g);color:var(--gt);box-shadow:2px 2px 0 var(--navy);}
@@ -241,6 +241,43 @@ tr.subtotal td.r{color:var(--yellow)!important;}
 .sources li{margin-bottom:6px;}
 .sources a{color:var(--orange);word-break:break-all;font-weight:700;}
 
+
+/* ---------- inputs page ---------- */
+.g-navy{--g:var(--navy);--gt:var(--white);}
+.tab-btn[aria-selected="true"].g-navy{box-shadow:2px 2px 0 var(--orange);}
+.ov-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pink);color:#fff;font:800 .72rem/20px var(--num);text-align:center;margin-left:2px;}
+.ov-badge[hidden]{display:none;}
+.ov-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;background:var(--navy);color:#fff;border-radius:18px;padding:16px 22px;box-shadow:3px 3px 0 var(--orange);margin:10px 0 8px;}
+.ov-bar .lab{font-size:.82rem;color:#C9D2EC;}
+.ov-bar .num{font-family:var(--num);font-size:1.7rem;font-weight:800;color:var(--yellow);margin:0 6px;}
+.ov-btns{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;}
+.ov-btn{font:inherit;font-weight:700;font-size:.85rem;border:2.5px solid var(--yellow);background:var(--yellow);color:var(--navy);border-radius:999px;padding:6px 16px;cursor:pointer;}
+.ov-btn.ghost{background:transparent;color:#fff;border-color:#C9D2EC;}
+.ov-btn:disabled{opacity:.4;cursor:not-allowed;}
+.ov-table td{vertical-align:middle;}
+.ov-table .ov-name{color:var(--navy);font-weight:700;white-space:normal;min-width:160px;}
+.ov-table .ov-orig{color:var(--navy-soft);font-weight:500;}
+.ov-cell{white-space:nowrap;}
+.ov-input{font:inherit;font-family:var(--num);font-weight:700;width:120px;padding:6px 10px;border:2px solid var(--line);border-radius:10px;background:var(--white);color:var(--navy);text-align:right;}
+.ov-input:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,0,.18);}
+.ov-input::placeholder{color:#B9B2A3;font-weight:500;font-family:'Noto Sans TC',sans-serif;}
+.ov-input.bad{border-color:var(--bad);background:#FFF0F4;}
+.ov-unit{font-size:.8rem;color:var(--navy-soft);margin-left:6px;}
+.ov-act{width:44px;text-align:center;}
+.ov-reset{width:30px;height:30px;border-radius:50%;border:2px solid var(--navy);background:var(--white);color:var(--navy);font-weight:900;cursor:pointer;}
+.ov-reset:hover{background:var(--navy);color:#fff;}
+tr.ov-changed td{background:#FFF4D6!important;}
+tr.ov-changed .ov-input{border-color:var(--orange);background:#FFFBEF;}
+tr.ov-changed .ov-orig{text-decoration:line-through;}
+.ovchip{background:var(--yellow);border-color:var(--navy);cursor:pointer;font:inherit;font-size:.8rem;font-weight:700;}
+.vtag.ov{background:var(--pink);color:#fff;}
+@media (max-width:760px){
+  .ov-bar{padding:14px 16px;gap:10px 18px;}
+  .ov-btns{margin-left:0;width:100%;}
+  .ov-btn{flex:1;}
+  .ov-input{width:96px;}
+}
+
 /* footer + top */
 footer{position:relative;z-index:1;flex:0 0 auto;background:var(--navy);color:#C9D2EC;text-align:center;padding:30px 24px 26px;}
 footer .ball-row{display:flex;justify-content:center;gap:10px;margin-bottom:14px;}
@@ -261,7 +298,7 @@ footer p{margin:4px auto;font-size:.82rem;max-width:64ch;}
   .hero{padding:36px 18px 30px;}
   .hero h1{font-size:2.2rem;margin-bottom:16px;}
   .hero-sub{font-size:1rem;}
-  .hero-meta{font-size:.8rem;margin-bottom:24px;}
+  .hero-meta{font-size:.8rem;margin-bottom:0;}
   .hero-meta span{display:block;}
   .hero-meta span+span::before{content:none;}
   .kicker-badge{font-size:.75rem;padding:6px 13px;margin-bottom:16px;}
@@ -362,7 +399,6 @@ footer p{margin:4px auto;font-size:.82rem;max-width:64ch;}
     <h1 class="reveal" style="--d:.18s">第一年<span class="accent">成本試算</span><br>儀表板</h1>
     <p class="hero-sub reveal" style="--d:.34s"><span id="lede-version">穩健版</span>、<span id="lede-venue">新竹市立體育館</span>：第一年需準備<span class="big hl" id="lede-total">—</span>萬元，其中年度核心支出 <span class="big" id="lede-core">—</span> 萬元。</p>
     <p class="hero-meta reveal" style="--d:.5s"><span>試算版本：2026 年 12 月 15 日</span><span>金額單位：新台幣萬元</span></p>
-    <button type="button" class="hero-cta reveal" style="--d:.66s" data-tab="overview">開始瀏覽 <span class="arrow">↓</span></button>
   </div>
   <div class="ball-stage" aria-hidden="true">
     <div class="ball"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FF6B00" stroke="#14213D" stroke-width="3"/><path d="M4 50h92M50 4v92M14 14c18 18 18 54 0 72M86 14c-18 18-18 54 0 72" stroke="#14213D" stroke-width="3" fill="none"/></svg></div>
@@ -379,6 +415,7 @@ footer p{margin:4px auto;font-size:.82rem;max-width:64ch;}
     <button class="tab-btn g-yellow" role="tab" data-tab="versions" aria-selected="false"><span class="num">四</span>版本比較</button>
     <button class="tab-btn g-pink" role="tab" data-tab="timeline" aria-selected="false"><span class="num">五</span>時間軸與現金流</button>
     <button class="tab-btn g-pink" role="tab" data-tab="pending" aria-selected="false"><span class="num">六</span>待確認事項</button>
+    <button class="tab-btn g-navy" role="tab" data-tab="inputs" aria-selected="false"><span class="num">七</span>數據調整<span class="ov-badge" id="ov-badge" hidden>0</span></button>
   </div>
 </nav>
 
@@ -403,6 +440,7 @@ footer p{margin:4px auto;font-size:.82rem;max-width:64ch;}
           <option value="hsinchu_county">新竹縣體育館</option>
           <option value="xinzhuang">新北新莊體育館</option>
           <option value="taipei">臺北小巨蛋</option>
+          <option value="banqiao" disabled>新北板橋體育館（尚未輸入場館費）</option>
           <option value="mix">混合主場（自訂場次）</option>
         </select></label>
       <label class="field"><span>年度準備金（%）</span><input id="reserve" type="number" min="0" max="50" step="1" value="10"></label>
@@ -482,7 +520,7 @@ footer p{margin:4px auto;font-size:.82rem;max-width:64ch;}
 <section class="page g-yellow" id="venues" role="tabpanel" hidden>
   <div class="stagger">
   <div class="sec-head"><div class="sec-badge">三</div><h2>主場館</h2></div>
-  <p class="lead">四個已報價候選場館的場館費、費用組成，以及兩個版本下的第一年資金準備。</p>
+  <p class="lead">已報價候選場館的場館費、費用組成，以及兩個版本下的第一年資金準備。板橋體育館可在「數據調整」頁輸入報價後加入比較。</p>
   <div class="scenario" data-scenario></div>
   <span class="pill">3.1　候選場館</span>
   <div class="venuecards" id="venuecards"></div>
@@ -570,6 +608,54 @@ footer p{margin:4px auto;font-size:.82rem;max-width:64ch;}
   <div class="callout blue"><span class="ico">📚</span><ul class="sources" id="sources"></ul></div>
   </div>
 </section>
+
+<!-- 七 -->
+<section class="page g-navy" id="inputs" role="tabpanel" hidden>
+  <div class="stagger">
+  <div class="sec-head"><div class="sec-badge">七</div><h2>數據調整</h2></div>
+  <p class="lead">在這裡輸入新的金額（單位：萬元），按 Enter 或點到別處就會套用，前面六頁的數字會跟著重算。欄位留空代表「待確認」，不計入總額。</p>
+  <div class="ov-bar">
+    <div><span class="lab">已修改</span><b class="num" id="ov-count">0</b><span class="lab">項</span></div>
+    <div><span class="lab">目前情境第一年資金準備</span><b class="num" id="ov-total">—</b><span class="lab">萬</span></div>
+    <div class="ov-btns"><button type="button" class="ov-btn" id="ov-export">下載修改清單（CSV）</button><button type="button" class="ov-btn ghost" id="ov-reset-all">全部還原</button></div>
+  </div>
+  <p class="note">修改只會存在這台裝置的瀏覽器裡，下次打開還在；其他人看不到你的修改。要給別人看，請下載修改清單一起傳送。</p>
+  <span class="pill">7.1　版本假設（積極版）</span>
+  <div>
+    <div class="table-wrap">
+      <table class="ov-table">
+        <thead><tr><th>項目</th><th class="r">穩健版（依明細自動帶入）</th><th class="r">積極版原值</th><th>積極版新值</th><th></th></tr></thead>
+        <tbody id="in-drivers"></tbody>
+      </table>
+    </div><p class="scroll-hint">← 左右滑動查看完整表格 →</p>
+    <p class="count">穩健版金額直接取自 7.3 的明細（例如本土球員薪資＝3.1），所以改明細時穩健版會一起變；積極版請在這裡輸入。</p>
+  </div>
+  <span class="pill">7.2　主場館費用</span>
+  <div>
+    <div class="table-wrap">
+      <table class="ov-table">
+        <thead><tr><th>編號</th><th>項目</th><th class="r">原值</th><th>新值</th><th></th></tr></thead>
+        <tbody id="in-venues"></tbody>
+      </table>
+    </div><p class="scroll-hint">← 左右滑動查看完整表格 →</p>
+    <p class="count">全季金額（15 個主場合計）。替新北板橋體育館（7.7）輸入金額後，它會出現在主場選單和比較圖表中。</p>
+  </div>
+  <span class="pill">7.3　逐項明細</span>
+  <section aria-label="逐項明細輸入">
+    <div class="filters">
+      <input type="search" id="in-q" placeholder="🔍 搜尋編號或項目…" aria-label="搜尋明細">
+      <select id="in-cat" aria-label="分類"><option value="">全部分類</option></select>
+      <label class="chk"><input type="checkbox" id="in-only">只看已修改</label>
+    </div>
+    <div class="table-wrap">
+      <table class="ov-table">
+        <thead><tr><th>編號</th><th>項目</th><th class="r">原值</th><th>新值</th><th></th></tr></thead>
+        <tbody id="in-items"></tbody>
+      </table>
+    </div><p class="scroll-hint">← 左右滑動查看完整表格 →</p>
+  </section>
+  </div>
+</section>
 </main>
 
 <footer>
@@ -585,14 +671,16 @@ const VENUES = [
   {key: 'hsinchu_city', name: '新竹市立體育館', ids: ['7.6', '7.13'], method: '7.6'},
   {key: 'hsinchu_county', name: '新竹縣體育館', ids: ['7.5', '7.12'], method: '7.5'},
   {key: 'xinzhuang', name: '新北新莊體育館', ids: ['7.4', '7.10'], method: '7.4'},
-  {key: 'taipei', name: '臺北小巨蛋', ids: ['7.1', '7.2', '7.9'], method: '7.1'}
+  {key: 'taipei', name: '臺北小巨蛋', ids: ['7.1', '7.2', '7.9'], method: '7.1'},
+  {key: 'banqiao', name: '新北板橋體育館', ids: ['7.7', '7.11'], method: '7.7'}
 ];
+const ACTIVE = () => VENUES.filter((v) => v.fee > 0);
 const CATS = ['球員與教練', '聯盟與管理', '訓練住宿差旅裝備', '行銷票務商業', '主場共同作業'];
 const CAT_COLORS = {'球員與教練': '#14213D', '聯盟與管理': '#FF6B00', '訓練住宿差旅裝備': '#FFC93C', '行銷票務商業': '#FF3E7F', '主場共同作業': '#3A4468', '一次性籌備': '#FFA05C'};
 const CHEER = {small: '9.1', mid: '9.2', large: '9.3'};
-const DEFAULTS = {version: 'stable', venue: 'hsinchu_city', reserve: 10, prep: 10, cheer: 'none', mix: {taipei: 0, xinzhuang: 0, hsinchu_county: 0, hsinchu_city: 15}};
+const DEFAULTS = {version: 'stable', venue: 'hsinchu_city', reserve: 10, prep: 10, cheer: 'none', mix: {banqiao: 0, taipei: 0, xinzhuang: 0, hsinchu_county: 0, hsinchu_city: 15}};
 let S = JSON.parse(JSON.stringify(DEFAULTS));
-const NAMES = {hsinchu_city: '新竹市立體育館', hsinchu_county: '新竹縣體育館', xinzhuang: '新北新莊體育館', taipei: '臺北小巨蛋', mix: '混合主場'};
+const NAMES = {hsinchu_city: '新竹市立體育館', hsinchu_county: '新竹縣體育館', xinzhuang: '新北新莊體育館', taipei: '臺北小巨蛋', banqiao: '新北板橋體育館', mix: '混合主場'};
 const $ = (id) => document.getElementById(id);
 const amt = (i) => (typeof i.amount === 'number' ? i.amount : 0);
 const sum = (a, f) => a.reduce((s, x) => s + f(x), 0);
@@ -601,24 +689,44 @@ const fmt1 = (v) => (Math.round(v / 1e3) / 10).toLocaleString('zh-TW', {minimumF
 const byId = (id) => ITEMS.find((i) => i.id === id);
 const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
-const common = ITEMS.filter((i) => i.basis === '年度共通');
-const ANNUAL = sum(common, amt);
-const ONE_TIME = sum(ITEMS.filter((i) => i.basis === '一次性'), amt);
+/* ---------- manual overrides ---------- */
+const ORIG_AMT = Object.fromEntries(ITEMS.map((i) => [i.id, i.amount]));
+const DRIVER_MAP = {local_salary: ['3.1'], foreign_salary: ['3.2'], signing: ['3.3'], local_housing: ['4.3'], medical: ['4.10', '4.11', '4.12'], away_travel: ['4.5', '4.6', '4.7']};
+const ORIG_AGGR = Object.fromEntries(RAW.drivers.map((d) => [d.key, d.aggressive]));
+const OV_KEY = 'pbl-dashboard-overrides-v1';
+let OV = {items: {}, aggr: {}};
+try { const saved = JSON.parse(localStorage.getItem(OV_KEY)); if (saved && saved.items && saved.aggr) OV = saved; } catch (e) {}
+function saveOV() { try { localStorage.setItem(OV_KEY, JSON.stringify(OV)); } catch (e) {} }
+const ovCount = () => Object.keys(OV.items).length + Object.keys(OV.aggr).length;
+let common, ANNUAL, ONE_TIME, DELTA, CAT_TOTAL, CAT_DELTA, PENDING_ITEMS;
 const DRIVERS = RAW.drivers;
-const DELTA = sum(DRIVERS, (d) => d.aggressive - d.stable);
+function recalc() {
+  ITEMS.forEach((i) => { i.amount = Object.prototype.hasOwnProperty.call(OV.items, i.id) ? OV.items[i.id] : ORIG_AMT[i.id]; });
+  DRIVERS.forEach((d) => {
+    d.stable = sum(DRIVER_MAP[d.key].map(byId).filter(Boolean), amt);
+    d.aggressive = Object.prototype.hasOwnProperty.call(OV.aggr, d.key) ? OV.aggr[d.key] : ORIG_AGGR[d.key];
+  });
+  common = ITEMS.filter((i) => i.basis === '年度共通');
+  ANNUAL = sum(common, amt);
+  ONE_TIME = sum(ITEMS.filter((i) => i.basis === '一次性'), amt);
+  DELTA = sum(DRIVERS, (d) => d.aggressive - d.stable);
+  CAT_TOTAL = Object.fromEntries(CATS.map((c) => [c, sum(common.filter((i) => i.cat === c), amt)]));
+  CAT_DELTA = {};
+  DRIVERS.forEach((d) => { CAT_DELTA[d.category] = (CAT_DELTA[d.category] || 0) + d.aggressive - d.stable; });
+  VENUES.forEach((v) => { v.fee = sum(ITEMS.filter((i) => v.ids.includes(i.id)), amt); v.perGame = v.fee / GAMES; });
+  PENDING_ITEMS = ITEMS.filter((i) => i.amount == null && (i.basis === '年度共通' || i.basis === '一次性'));
+  if (S.venue !== 'mix' && !ACTIVE().some((v) => v.key === S.venue)) S.venue = 'hsinchu_city';
+}
 const GAMES = RAW.games;
-const CAT_TOTAL = Object.fromEntries(CATS.map((c) => [c, sum(common.filter((i) => i.cat === c), amt)]));
-const CAT_DELTA = {};
-DRIVERS.forEach((d) => { CAT_DELTA[d.category] = (CAT_DELTA[d.category] || 0) + d.aggressive - d.stable; });
-VENUES.forEach((v) => { v.fee = sum(ITEMS.filter((i) => v.ids.includes(i.id)), amt); v.perGame = v.fee / GAMES; });
-const PENDING_ITEMS = ITEMS.filter((i) => i.amount == null && (i.basis === '年度共通' || i.basis === '一次性'));
+recalc();
 
 function venueFee() {
   if (S.venue === 'mix') {
     const n = sum(VENUES, (v) => S.mix[v.key] || 0);
     return n === GAMES ? sum(VENUES, (v) => (S.mix[v.key] || 0) * v.perGame) : null;
   }
-  return VENUES.find((v) => v.key === S.venue).fee;
+  const v = ACTIVE().find((x) => x.key === S.venue) || ACTIVE()[0];
+  return v.fee;
 }
 function totalFor(fee, aggressive, withCheer) {
   const r = S.reserve / 100, pr = S.prep / 100;
@@ -684,7 +792,7 @@ function drawBreak(fee) {
 function drawVenues() {
   const box = $('chart-venue');
   if (!box.clientWidth) return;
-  const rows = VENUES.map((v) => ({key: v.key, name: v.name, fee: v.fee, s: totalFor(v.fee, false, false).total, a: totalFor(v.fee, true, false).total}));
+  const rows = ACTIVE().map((v) => ({key: v.key, name: v.name, fee: v.fee, s: totalFor(v.fee, false, false).total, a: totalFor(v.fee, true, false).total}));
   const W = Math.max(300, box.clientWidth), gh = 62, bh = 20;
   const svg = el('svg', {viewBox: `0 0 ${W} ${rows.length * gh}`, role: 'img', 'aria-label': '各主場第一年資金準備：' + rows.map((r) => `${r.name} 穩健版 ${fmt(r.s)} 萬、積極版 ${fmt(r.a)} 萬`).join('；')});
   box.replaceChildren(svg);
@@ -773,11 +881,14 @@ function renderStructure() {
 
 /* ---------- page 3 ---------- */
 function renderVenues() {
-  const cards = VENUES.map((v) => {
+  const act = ACTIVE();
+  const minK = act.reduce((a, b) => (b.fee < a.fee ? b : a)).key, maxK = act.reduce((a, b) => (b.fee > a.fee ? b : a)).key;
+  const cards = act.map((v) => {
     const c = mk('div', 'vcard' + (S.venue === v.key ? ' sel' : ''));
     const h = mk('h3', '', v.name);
-    if (v.key === 'hsinchu_city') h.appendChild(mk('span', 'vtag', '場館費最低'));
-    if (v.key === 'taipei') h.appendChild(mk('span', 'vtag', '場館費最高'));
+    if (v.key === minK) h.appendChild(mk('span', 'vtag', '場館費最低'));
+    if (v.key === maxK) h.appendChild(mk('span', 'vtag', '場館費最高'));
+    if (v.ids.some((id) => Object.prototype.hasOwnProperty.call(OV.items, id))) h.appendChild(mk('span', 'vtag ov', '已手動調整'));
     if (S.venue === 'mix' && S.mix[v.key]) h.appendChild(mk('span', 'vtag', `混合 ${S.mix[v.key]} 場`));
     const g = mk('div', 'grid');
     [['每場場館費', fmt1(v.perGame) + ' 萬'], ['全季場館費', fmt(v.fee) + ' 萬'], ['穩健版第一年', fmt(totalFor(v.fee, false, false).total) + ' 萬'], ['積極版第一年', fmt(totalFor(v.fee, true, false).total) + ' 萬']]
@@ -786,19 +897,23 @@ function renderVenues() {
     c.append(h, g, mk('p', 'method', m && m.note ? m.note : ''));
     return c;
   });
-  const na = mk('div', 'vcard na');
-  const bq = byId('7.7');
-  na.append(mk('h3', '', '新北板橋體育館'), mk('div', 'lab', '尚未報價，暫不列入比較'), mk('p', 'method', bq && bq.note ? bq.note : ''));
-  cards.push(na);
+  if (!act.some((v) => v.key === 'banqiao')) {
+    const na = mk('div', 'vcard na');
+    const bq = byId('7.7');
+    na.append(mk('h3', '', '新北板橋體育館'), mk('div', 'lab', '尚未報價，暫不列入比較；可在「數據調整」頁輸入報價'), mk('p', 'method', bq && bq.note ? bq.note : ''));
+    cards.push(na);
+  }
   $('venuecards').replaceChildren(...cards);
-  const rows = VENUES.map((v) => {
+  const rows = act.map((v) => {
     const tr = mk('tr'); if (S.venue === v.key) tr.className = 'sel';
     [[v.name, ''], [fmt1(v.perGame), 'r'], [fmt(v.fee), 'r'], [fmt(totalFor(v.fee, false, false).total), 'r'], [fmt(totalFor(v.fee, true, false).total), 'r']].forEach(([t, c]) => tr.appendChild(mk('td', c, t)));
     return tr;
   });
-  const tr = mk('tr', 'muted');
-  ['新北板橋體育館', '尚未報價', '—', '—', '—'].forEach((t, i) => tr.appendChild(mk('td', i ? 'r' : '', t)));
-  rows.push(tr);
+  if (!act.some((v) => v.key === 'banqiao')) {
+    const tr = mk('tr', 'muted');
+    ['新北板橋體育館', '尚未報價', '—', '—', '—'].forEach((t, i) => tr.appendChild(mk('td', i ? 'r' : '', t)));
+    rows.push(tr);
+  }
   $('venue-rows').replaceChildren(...rows);
   const notes = ['7.8', '7.9', '7.10', '7.12', '7.13'].map(byId).filter((i) => i && i.note).slice(0, 2);
   const li = [
@@ -875,6 +990,8 @@ function renderScenario() {
     const btn = mk('button', 'linkbtn', '到總覽調整'); btn.type = 'button'; btn.addEventListener('click', () => go('overview'));
     box.replaceChildren(mk('span', '', '目前情境'), ...chips.map((c) => mk('span', 'chip', c)), btn);
     if (fee == null) box.appendChild(mk('span', '', '（混合主場場次未滿 15 場）'));
+    const n = ovCount();
+    if (n) { const b2 = mk('button', 'chip ovchip', `已套用 ${n} 項手動調整`); b2.type = 'button'; b2.addEventListener('click', () => go('inputs')); box.appendChild(b2); }
   });
 }
 function render() {
@@ -893,6 +1010,12 @@ function render() {
   $('k-reserve').textContent = t ? fmt(t.reserve) : '—';
   $('k-venue').textContent = fmt(fee);
   $('k-pending').textContent = PENDING_ITEMS.length;
+  const bqOn = ACTIVE().some((v) => v.key === 'banqiao');
+  document.querySelectorAll('#venue option[value=banqiao]').forEach((o) => { o.disabled = !bqOn; o.textContent = bqOn ? '新北板橋體育館' : '新北板橋體育館（尚未輸入場館費）'; });
+  document.querySelectorAll('[data-mix=banqiao]').forEach((i) => { i.disabled = !bqOn; });
+  const n2 = ovCount();
+  document.querySelectorAll('#ov-badge').forEach((b) => { b.hidden = !n2; b.textContent = n2; });
+  document.querySelectorAll('.hero-ov').forEach((b) => { b.hidden = !n2; b.textContent = `已套用 ${n2} 項手動調整`; });
   renderScenario();
   drawBreak(fee); drawVenues();
   renderVenues(); renderVersions();
@@ -901,7 +1024,7 @@ function syncInputs() {
   $('venue').value = S.venue; $('cheer').value = S.cheer; $('reserve').value = S.reserve; $('prep').value = S.prep;
   document.querySelectorAll('[data-mix]').forEach((i) => { i.value = S.mix[i.dataset.mix]; });
 }
-const TABS = ['overview', 'structure', 'venues', 'versions', 'timeline', 'pending'];
+const TABS = ['overview', 'structure', 'venues', 'versions', 'timeline', 'pending', 'inputs'];
 const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function countUp(node) {
   const target = node.textContent.replace(/[^\d.+-]/g, '');
@@ -928,6 +1051,7 @@ function go(tab, noScroll) {
   if (history.replaceState) history.replaceState(null, '', valid ? '#' + tab : location.pathname + location.search);
   render();
   if (tab === 'structure') renderStructure();
+  if (tab === 'inputs') renderInputs();
   if (tab === 'overview') document.querySelectorAll('#overview [data-count]').forEach(countUp);
   if (tab === 'versions') ['v-stable', 'v-aggr', 'v-diff'].forEach((id) => countUp($(id)));
   if (tab === 'timeline') ['c-month', 'c-home', 'c-away', 'c-league'].forEach((id) => countUp($(id)));
@@ -973,6 +1097,112 @@ $('pq').addEventListener('input', renderPending);
 let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 120); });
 window.addEventListener('beforeprint', () => { document.querySelectorAll('.page').forEach((p) => { p.hidden = false; }); render(); renderStructure(); document.querySelectorAll('.items details').forEach((d) => { d.open = true; }); });
 window.addEventListener('afterprint', () => go((location.hash || '').slice(1), true));
+
+/* ---------- page 7: manual inputs ---------- */
+const wanStr = (v) => v == null ? '' : String(Math.round(v / 100) / 100);
+const origStr = (v) => v == null ? '待確認' : (Math.round(v / 100) / 100).toLocaleString('zh-TW', {maximumFractionDigits: 2}) + ' 萬';
+function parseWan(str) {
+  const t = String(str).replace(/[,\s萬]/g, '');
+  if (t === '') return null;
+  const n = Number(t);
+  return isFinite(n) && n >= 0 ? Math.round(n * 1e4) : undefined;
+}
+function applyChange() {
+  saveOV(); recalc(); syncInputs(); render(); renderStructure(); renderTimeline(); renderPending(); updateInputsStatus();
+}
+function setItem(id, val) {
+  if (val === ORIG_AMT[id] || (val == null && ORIG_AMT[id] == null)) delete OV.items[id]; else OV.items[id] = val;
+  applyChange();
+}
+function setAggr(key, val) {
+  if (val == null || val === ORIG_AGGR[key]) delete OV.aggr[key]; else OV.aggr[key] = val;
+  applyChange();
+}
+function inputRow(cells, id, isItem) {
+  const tr = mk('tr');
+  cells.forEach((c) => tr.appendChild(c));
+  return tr;
+}
+function amountInput(cur, onCommit, label) {
+  const inp = document.createElement('input');
+  inp.type = 'text'; inp.inputMode = 'decimal'; inp.className = 'ov-input';
+  inp.value = wanStr(cur); inp.placeholder = '待確認'; inp.setAttribute('aria-label', label);
+  const commit = () => {
+    const v = parseWan(inp.value);
+    if (v === undefined) { inp.classList.add('bad'); return; }
+    inp.classList.remove('bad'); onCommit(v);
+  };
+  inp.addEventListener('change', commit);
+  inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } });
+  return inp;
+}
+function resetBtn(onClick, label) {
+  const b = mk('button', 'ov-reset', '↺'); b.type = 'button'; b.title = '還原原值'; b.setAttribute('aria-label', label);
+  b.addEventListener('click', onClick); return b;
+}
+function itemRow(i) {
+  const changed = Object.prototype.hasOwnProperty.call(OV.items, i.id);
+  const tr = mk('tr', changed ? 'ov-changed' : '');
+  tr.dataset.id = i.id;
+  const tdIn = mk('td', 'ov-cell');
+  tdIn.append(amountInput(i.amount, (v) => setItem(i.id, v), `${i.id} ${i.item} 金額（萬元）`), mk('span', 'ov-unit', '萬'));
+  const tdR = mk('td', 'ov-act');
+  if (changed) tdR.appendChild(resetBtn(() => { delete OV.items[i.id]; applyChange(); renderInputs(); }, `還原 ${i.item}`));
+  tr.append(mk('td', '', i.id), mk('td', 'ov-name', i.item), mk('td', 'r ov-orig', origStr(ORIG_AMT[i.id])), tdIn, tdR);
+  return tr;
+}
+const INPUT_BASIS = ['年度共通', '一次性', '選配'];
+function renderInputs() {
+  // 7.1 drivers
+  $('in-drivers').replaceChildren(...DRIVERS.map((d) => {
+    const changed = Object.prototype.hasOwnProperty.call(OV.aggr, d.key);
+    const tr = mk('tr', changed ? 'ov-changed' : '');
+    const tdIn = mk('td', 'ov-cell');
+    tdIn.append(amountInput(d.aggressive, (v) => { setAggr(d.key, v); renderInputs(); }, `${d.label} 積極版（萬元）`), mk('span', 'ov-unit', '萬'));
+    const tdR = mk('td', 'ov-act');
+    if (changed) tdR.appendChild(resetBtn(() => { delete OV.aggr[d.key]; applyChange(); renderInputs(); }, `還原 ${d.label}`));
+    tr.append(mk('td', 'ov-name', d.label), mk('td', 'r', fmt1(d.stable) + ' 萬'), mk('td', 'r ov-orig', origStr(ORIG_AGGR[d.key])), tdIn, tdR);
+    return tr;
+  }));
+  // 7.2 venues
+  const vItems = ITEMS.filter((i) => i.cat === '主場館' && i.basis !== '現金占用');
+  $('in-venues').replaceChildren(...vItems.map(itemRow));
+  // 7.3 items
+  const q = $('in-q').value.trim().toLowerCase(), c = $('in-cat').value, only = $('in-only').checked;
+  const list = ITEMS.filter((i) => i.cat !== '主場館' && INPUT_BASIS.includes(i.basis)
+    && (!c || i.cat === c) && (!only || Object.prototype.hasOwnProperty.call(OV.items, i.id))
+    && (!q || `${i.id} ${i.item}`.toLowerCase().includes(q)));
+  const rows = []; let last = null;
+  list.forEach((i) => {
+    if (i.cat !== last) { last = i.cat; const tr = mk('tr', 'subtotal'); const td = mk('td', '', i.cat); td.colSpan = 5; tr.appendChild(td); rows.push(tr); }
+    rows.push(itemRow(i));
+  });
+  if (!list.length) { const tr = mk('tr'); const td = mk('td', '', only ? '目前沒有手動修改的明細。' : '沒有符合條件的明細。'); td.colSpan = 5; tr.appendChild(td); rows.push(tr); }
+  $('in-items').replaceChildren(...rows);
+  updateInputsStatus();
+}
+function updateInputsStatus() {
+  const n = ovCount();
+  $('ov-count').textContent = n;
+  $('ov-reset-all').disabled = !n; $('ov-export').disabled = !n;
+  const fee = venueFee();
+  const t = fee == null ? null : totalFor(fee, S.version === 'aggressive', true);
+  $('ov-total').textContent = t ? fmt(t.total) : '—';
+}
+$('in-q').addEventListener('input', renderInputs);
+$('in-cat').addEventListener('change', renderInputs);
+$('in-only').addEventListener('change', renderInputs);
+[...CATS, '一次性籌備', '啦啦隊與IP選配'].forEach((c) => $('in-cat').appendChild(new Option(c, c)));
+$('ov-reset-all').addEventListener('click', () => { OV = {items: {}, aggr: {}}; applyChange(); renderInputs(); });
+$('ov-export').addEventListener('click', () => {
+  const esc = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+  const lines = [['類型', '編號', '項目', '原值（元）', '新值（元）'].map(esc).join(',')];
+  Object.keys(OV.aggr).forEach((k) => { const d = DRIVERS.find((x) => x.key === k); lines.push(['積極版假設', k, d ? d.label : k, ORIG_AGGR[k], OV.aggr[k]].map(esc).join(',')); });
+  Object.keys(OV.items).forEach((id) => { const i = byId(id); lines.push(['明細金額', id, i ? i.item : id, ORIG_AMT[id], OV.items[id]].map(esc).join(',')); });
+  const blob = new Blob(['﻿' + lines.join('\r\n')], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = '成本試算_手動調整清單.csv';
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+});
 
 syncInputs();
 renderTimeline(); renderPending(); renderStructure();
