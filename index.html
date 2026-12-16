@@ -10,7 +10,7 @@
 :root{
   --cream:#FFF8ED; --navy:#14213D; --orange:#FF6B00; --pink:#FF3E7F; --yellow:#FFC93C;
   --white:#FFFFFF; --navy-soft:#3A4468; --line:#EAD9BE; --peach:#FFF1DC; --soft:#FFFBF3;
-  --ok:#1E7A4B; --bad:#D72660;
+  --ok:#1E7A4B; --bad:#D72660; --green:#1F8A5B;
   --num:'Baloo 2','Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;
 }
 *{box-sizing:border-box;}
@@ -243,8 +243,15 @@ tr.subtotal td.r{color:var(--yellow)!important;}
 
 
 /* ---------- inputs page ---------- */
-.g-navy{--g:var(--navy);--gt:var(--white);}
-.tab-btn[aria-selected="true"].g-navy{box-shadow:2px 2px 0 var(--orange);}
+.g-navy{--g:var(--green);--gt:var(--white);}
+/* 數據調整按鈕：平常就顯示顏色 */
+.tab-btn[data-tab="inputs"]{background:var(--green);border-color:var(--green);color:#fff;}
+.tab-btn[data-tab="inputs"] .num{background:var(--navy);color:#fff;}
+.tab-btn[data-tab="inputs"] .ov-badge{background:var(--yellow);color:var(--navy);}
+.tab-btn[data-tab="inputs"]:hover{box-shadow:0 3px 0 var(--navy);}
+/* 被選中時：深藍底＋綠色陰影 */
+.tab-btn[data-tab="inputs"][aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:2px 2px 0 var(--green);}
+.tab-btn[data-tab="inputs"][aria-selected="true"] .num{background:var(--green);}
 .ov-badge{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pink);color:#fff;font:800 .72rem/20px var(--num);text-align:center;margin-left:2px;}
 .ov-badge[hidden]{display:none;}
 .ov-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;background:var(--navy);color:#fff;border-radius:18px;padding:16px 22px;box-shadow:3px 3px 0 var(--orange);margin:10px 0 8px;}
