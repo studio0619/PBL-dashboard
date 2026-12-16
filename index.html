@@ -15,7 +15,7 @@
 }
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{margin:0;background:var(--cream);color:var(--navy);font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--cream);color:var(--navy);font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',system-ui,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;}
 button{font-family:inherit;}
 
 /* ---------- floating balls ---------- */
@@ -32,8 +32,8 @@ button{font-family:inherit;}
 @keyframes floatD{0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(-10px,-18px,0) rotate(-18deg)}}
 
 /* ---------- HERO (home) ---------- */
-.hero{position:relative;z-index:1;overflow:hidden;min-height:calc(100vh - 74px);display:flex;align-items:center;
-  padding:64px 24px 56px;background:linear-gradient(180deg,#FFF3DC 0%,var(--cream) 100%);border-bottom:4px solid var(--navy);}
+.hero{position:relative;z-index:1;overflow:hidden;flex:1 0 auto;display:flex;align-items:center;
+  padding:48px 24px 44px;background:linear-gradient(180deg,#FFF3DC 0%,var(--cream) 100%);border-bottom:4px solid var(--navy);}
 .court-lines{position:absolute;inset:0;z-index:0;pointer-events:none;}
 .court-lines svg{position:absolute;opacity:.12;}
 .court-lines .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s .2s ease-out forwards;}
@@ -82,9 +82,7 @@ button{font-family:inherit;}
 .g-pink{--g:var(--pink);--gt:var(--white);}
 
 /* ---------- MAIN / PANELS ---------- */
-main{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 24px;}
-.home-hint{text-align:center;padding:70px 0 80px;color:var(--navy-soft);}
-.home-hint .ico{font-size:2rem;display:block;margin-bottom:8px;animation:nudge 1.4s ease-in-out infinite;}
+main{position:relative;z-index:1;width:100%;max-width:1040px;margin:0 auto;padding:0 24px;flex:0 0 auto;}
 .page{padding:40px 0 64px;}
 .page[hidden]{display:none;}
 .page:not([hidden]){animation:panelIn .35s ease;}
@@ -242,7 +240,7 @@ tr.subtotal td.r{color:var(--yellow)!important;}
 .sources a{color:var(--orange);word-break:break-all;font-weight:700;}
 
 /* footer + top */
-footer{position:relative;z-index:1;background:var(--navy);color:#C9D2EC;text-align:center;padding:44px 24px 34px;}
+footer{position:relative;z-index:1;flex:0 0 auto;background:var(--navy);color:#C9D2EC;text-align:center;padding:30px 24px 26px;}
 footer .ball-row{display:flex;justify-content:center;gap:10px;margin-bottom:14px;}
 footer .ball-row svg{width:24px;height:24px;}
 footer .ball-row svg:nth-child(2){animation:hopSmall 1.2s ease-in-out infinite .2s;}
@@ -256,7 +254,7 @@ footer p{margin:4px auto;font-size:.82rem;max-width:64ch;}
 .top-btn:hover{transform:translateY(-3px);}
 
 @media (max-width:760px){
-  .hero{padding:44px 18px 40px;min-height:calc(100vh - 66px);}
+  .hero{padding:40px 18px 36px;}
   .ball-stage{width:110px;height:160px;right:14px;top:22px;margin-top:0;}
   .ball-stage .ball{width:100px;height:100px;left:5px;}
   .ball-stage .shadow{width:70px;left:20px;height:12px;}
@@ -313,7 +311,6 @@ footer p{margin:4px auto;font-size:.82rem;max-width:64ch;}
 </nav>
 
 <main>
-<div class="home-hint" id="home-hint"><span class="ico">👆</span>點選上方分頁，開始瀏覽六個章節</div>
 
 <!-- 一 -->
 <section class="page g-orange" id="overview" role="tabpanel" hidden>
@@ -505,8 +502,6 @@ footer p{margin:4px auto;font-size:.82rem;max-width:64ch;}
 
 <footer>
   <div class="ball-row" aria-hidden="true"><svg class="" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FF6B00" stroke="#14213D" stroke-width="4"/><path d="M4 50h92M50 4v92M14 14c18 18 18 54 0 72M86 14c-18 18-18 54 0 72" stroke="#14213D" stroke-width="4" fill="none"/></svg><svg class="" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FF6B00" stroke="#14213D" stroke-width="4"/><path d="M4 50h92M50 4v92M14 14c18 18 18 54 0 72M86 14c-18 18-18 54 0 72" stroke="#14213D" stroke-width="4" fill="none"/></svg><svg class="" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#FF6B00" stroke="#14213D" stroke-width="4"/><path d="M4 50h92M50 4v92M14 14c18 18 18 54 0 72M86 14c-18 18-18 54 0 72" stroke="#14213D" stroke-width="4" fill="none"/></svg></div>
-  <p class="brand">職籃成軍第一年成本試算</p>
-  <p>資料依 2026/12/15 成本試算版本整理｜新莊體育館場館費已修正原表 SUMIF 重複計算｜板橋體育館尚未報價</p>
   <p>內部資料，請勿對外轉寄。本檔可離線開啟，列印時會依章節分頁輸出。</p>
 </footer>
 <button class="top-btn" id="topBtn" type="button" aria-label="回到首頁">⬆</button>
@@ -857,7 +852,6 @@ function go(tab, noScroll) {
   document.querySelectorAll('.tab-btn').forEach((b) => b.setAttribute('aria-selected', b.dataset.tab === CURRENT));
   document.querySelectorAll('.page').forEach((p) => { p.hidden = p.id !== CURRENT; p.classList.toggle('anim', p.id === CURRENT); });
   clearTimeout(window.__animT); window.__animT = setTimeout(() => document.querySelectorAll('.page.anim').forEach((p) => p.classList.remove('anim')), 1400);
-  $('home-hint').hidden = valid;
   if (history.replaceState) history.replaceState(null, '', valid ? '#' + tab : location.pathname + location.search);
   render();
   if (tab === 'structure') renderStructure();
